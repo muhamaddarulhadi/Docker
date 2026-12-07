@@ -1,4 +1,4 @@
-# 🪟 Windows Server — Docker Setup Guide
+# 🏢 Windows Server — Docker Setup Guide
 
 > Docker Engine · Docker Compose · SQL Server Connectivity
 > **Platform:** Windows Server (PowerShell)
@@ -123,6 +123,8 @@ Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart
 & "C:\Program Files\Docker\Docker\DockerCli.exe" -SwitchLinuxEngine
 ```
 
+> ℹ️ `DockerCli.exe` ships with **Docker Desktop**; a Docker Engine (CE) install on Windows Server may not include it. See [`README_DESKTOP.md`](./README_DESKTOP.md) for Desktop on Windows 10/11.
+
 > ⚠️ **Warning:** Linux containers on Windows Server via Hyper-V has **limited support** and is **not recommended for production**. For Linux containers in production, use a Linux server (Ubuntu, RHEL, etc.) instead.
 
 ---
@@ -196,7 +198,7 @@ The Microsoft ODBC Driver for SQL Server is available as a standalone installer 
 
 | Use Case | Recommendation |
 |---|---|
-| Development on PC | Docker Desktop (Windows 10/11) |
+| Development on PC | Docker Desktop (Windows 10/11) — see [`README_DESKTOP.md`](./README_DESKTOP.md) |
 | Windows Server workloads | Docker Engine via PowerShell |
 | Linux containers in production | Use a Linux server (Ubuntu / RHEL) |
 | Mixed environments | Linux VM or WSL2 on Windows PC |

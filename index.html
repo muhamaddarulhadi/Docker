@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Docker documentation hub: Docker Desktop, Docker Engine, Compose, Linux, Windows Server and command reference." />
   <title>Docker Documentation Hub</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
@@ -314,6 +315,12 @@
     </div>
     <div class="nav-section">
       <div class="nav-label">Platform Guides</div>
+      <a class="nav-link" href="#desktop" data-section="desktop">
+        <span class="icon">🖥️</span> Docker Desktop
+      </a>
+      <a class="nav-link" href="#desktop-ui" data-section="desktop-ui">
+        <span class="icon">🧭</span> Desktop Dashboard & Settings
+      </a>
       <a class="nav-link" href="#linux" data-section="linux">
         <span class="icon">🐧</span> Linux Setup
       </a>
@@ -324,7 +331,7 @@
         <span class="icon">🗄️</span> ODBC Driver (Linux)
       </a>
       <a class="nav-link" href="#windows" data-section="windows">
-        <span class="icon">🪟</span> Windows Server
+        <span class="icon">🏢</span> Windows Server
       </a>
       <a class="nav-link" href="#windows-odbc" data-section="windows-odbc">
         <span class="icon">🗃️</span> ODBC Driver (Windows)
@@ -369,6 +376,7 @@
         <p>Everything you need to install, configure, and operate Docker — across Linux, Windows Server, and any environment where containers run.</p>
         <div class="hero-tags">
           <span class="tag">Docker Engine</span>
+          <span class="tag">Docker Desktop</span>
           <span class="tag">Docker Compose</span>
           <span class="tag">Ubuntu / Debian</span>
           <span class="tag">Windows Server</span>
@@ -416,6 +424,11 @@
           <div class="card-desc">A repository for Docker images (e.g. Docker Hub, private registries).</div>
         </div>
         <div class="card">
+          <div class="card-icon">🖥️</div>
+          <div class="card-title">Docker Desktop</div>
+          <div class="card-desc">GUI app for PC/Mac bundling Engine, CLI, Compose, Buildx and a dashboard.</div>
+        </div>
+        <div class="card">
           <div class="card-icon">💾</div>
           <div class="card-title">Volume</div>
           <div class="card-desc">Persistent storage that outlives a container's lifecycle.</div>
@@ -429,16 +442,20 @@
           <div class="plat-sub">Docker Engine via <code>apt</code></div>
         </div>
         <div class="platform-card">
-          <div class="plat-name">🪟 Windows Server</div>
+          <div class="plat-name">🏢 Windows Server</div>
           <div class="plat-sub">Docker Engine via PowerShell</div>
         </div>
         <div class="platform-card">
           <div class="plat-name">🖥️ Windows 10/11</div>
-          <div class="plat-sub">Docker Desktop (GUI app)</div>
+          <div class="plat-sub">Docker Desktop (GUI app) — <a href="#desktop" style="color:var(--accent2)">guide</a></div>
         </div>
         <div class="platform-card">
           <div class="plat-name">🍎 macOS</div>
           <div class="plat-sub">Docker Desktop</div>
+        </div>
+        <div class="platform-card">
+          <div class="plat-name">🐧 Linux desktop</div>
+          <div class="plat-sub">Docker Desktop (optional) or Engine</div>
         </div>
       </div>
 
@@ -469,6 +486,223 @@ docker run hello-world  # Run a test container</code></pre>
       <div class="code-wrap">
         <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">Copy</button></div>
         <pre><code class="language-bash">docker compose up -d</code></pre>
+      </div>
+    </section>
+
+    <!-- ── DOCKER DESKTOP ── -->
+    <section id="desktop">
+      <span class="section-badge">Desktop Guide</span>
+      <h2>🖥️ Docker Desktop — Install & Run</h2>
+      <p style="color:var(--text-muted);margin-bottom:20px;">Docker Desktop is a GUI application for developer machines (Windows 10/11, macOS, Linux desktop). It bundles Docker Engine, the Docker CLI, Docker Compose V2, Buildx, a dashboard, optional Kubernetes and Extensions.</p>
+
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-text"><strong>Not for Windows Server</strong> Docker Desktop is <strong>not supported on Windows Server</strong>. Use Docker Engine via PowerShell (see Windows Server guide) or a Linux server for production.</div>
+      </div>
+
+      <h3>Docker Desktop vs Docker Engine</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Feature</th><th>Docker Desktop</th><th>Docker Engine</th></tr></thead>
+          <tbody>
+            <tr><td>Interface</td><td>GUI + CLI</td><td>CLI only</td></tr>
+            <tr><td>Best for</td><td>Development on PC / Mac</td><td>Servers &amp; production</td></tr>
+            <tr><td>Windows Server</td><td class="cross">❌ Not supported</td><td class="check">✅ Supported</td></tr>
+            <tr><td>Compose included</td><td class="check">✅ Automatically</td><td>Via <code>docker-compose-plugin</code></td></tr>
+            <tr><td>Runs inside a VM</td><td>Yes (WSL 2 / Hyper-V on Windows)</td><td>No (native on Linux)</td></tr>
+            <tr><td>Licence</td><td>Free for personal, education, open source and small business; paid for larger companies</td><td>Open source, free</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout info">
+        <span class="callout-icon">💼</span>
+        <div class="callout-text"><strong>Licensing</strong> Docker Desktop is free for small businesses (fewer than 250 employees <strong>and</strong> under $10 million annual revenue), personal use, education and non-commercial open source. Larger organizations need a paid subscription. Docker Engine is not affected.</div>
+      </div>
+
+      <h3>Install on Windows 10 / 11</h3>
+      <div class="callout info">
+        <span class="callout-icon">ℹ️</span>
+        <div class="callout-text"><strong>Requirements:</strong> 64-bit Windows 10/11 within Microsoft's servicing timeline; <strong>WSL 2</strong> (all editions) or Hyper-V (Pro/Enterprise/Education); virtualization enabled in BIOS/UEFI; 64-bit CPU with SLAT; 4&nbsp;GB RAM minimum (8&nbsp;GB recommended). Windows containers need Pro/Enterprise with Hyper-V.</div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">Enable WSL 2 (PowerShell as Administrator)</div>
+          <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code class="language-powershell">wsl --install
+wsl --update
+wsl --set-default-version 2
+wsl --version</code></pre>
+      </div>
+        </div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">Download &amp; run <code>Docker Desktop Installer.exe</code></div>
+          <p style="color:var(--text-muted);font-size:.875rem;">Get it from docker.com/products/docker-desktop. Keep <strong>Use WSL 2 instead of Hyper-V</strong> ticked, finish and restart if asked.</p>
+        </div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">Start Docker Desktop &amp; accept the licence</div>
+          <p style="color:var(--text-muted);font-size:.875rem;">Open it from the Start menu and wait until the tray whale stops animating (<em>Engine running</em>).</p>
+        </div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content">
+          <div class="step-title">Verify</div>
+          <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code class="language-powershell">docker version
+docker run hello-world
+docker compose version</code></pre>
+      </div>
+        </div></div>
+      </div>
+
+      <h3>Silent Install &amp; Extra Users (Windows)</h3>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code class="language-powershell"># Silent install
+Start-Process 'Docker Desktop Installer.exe' -Wait -ArgumentList 'install','--quiet','--accept-license'
+
+# Allow another user to use Docker (Hyper-V / Windows containers)
+net localgroup docker-users "&lt;DOMAIN\username&gt;" /add</code></pre>
+      </div>
+
+      <h3>Install on macOS &amp; Linux Desktop</h3>
+      <div class="tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" data-tab="dd-mac">macOS</button>
+          <button class="tab-btn" data-tab="dd-linux">Linux (Ubuntu/Debian)</button>
+        </div>
+        <div class="tab-pane active" id="dd-mac">
+          <p style="color:var(--text-muted);font-size:.875rem;margin-bottom:8px;">Download the <strong>Apple silicon</strong> or <strong>Intel</strong> build, drag Docker into Applications, launch and accept the licence. Or use Homebrew:</p>
+          <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">Copy</button></div>
+        <pre><code class="language-bash">brew install --cask docker
+docker version
+docker run hello-world</code></pre>
+      </div>
+        </div>
+        <div class="tab-pane" id="dd-linux">
+          <p style="color:var(--text-muted);font-size:.875rem;margin-bottom:8px;">For developer workstations. Servers should use Docker Engine (see Linux Setup).</p>
+          <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">Copy</button></div>
+        <pre><code class="language-bash">sudo apt-get update
+sudo apt-get install ./docker-desktop-&lt;version&gt;-&lt;arch&gt;.deb
+
+systemctl --user start docker-desktop
+systemctl --user enable docker-desktop</code></pre>
+      </div>
+        </div>
+      </div>
+
+      <h3>Start &amp; Stop Docker Desktop</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Platform</th><th>Start</th><th>Stop</th></tr></thead>
+          <tbody>
+            <tr><td>Windows (GUI)</td><td>Start menu → Docker Desktop</td><td>Tray whale → Quit Docker Desktop</td></tr>
+            <tr><td>Windows (PowerShell)</td><td><code>Start-Process "C:\Program Files\Docker\Docker\Docker Desktop.exe"</code></td><td><code>Stop-Process -Name "Docker Desktop"</code></td></tr>
+            <tr><td>Windows (CMD)</td><td><code>start "" "C:\Program Files\Docker\Docker\Docker Desktop.exe"</code></td><td><code>taskkill /IM "Docker Desktop.exe" /F</code></td></tr>
+            <tr><td>macOS</td><td><code>open -a Docker</code></td><td><code>osascript -e 'quit app "Docker"'</code></td></tr>
+            <tr><td>Linux</td><td><code>systemctl --user start docker-desktop</code></td><td><code>systemctl --user stop docker-desktop</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">Copy</button></div>
+        <pre><code class="language-bash">docker desktop start      # Start Docker Desktop
+docker desktop stop       # Stop Docker Desktop
+docker desktop restart    # Restart Docker Desktop
+docker desktop status     # Is it running?
+docker desktop version    # Docker Desktop version</code></pre>
+      </div>
+      <div class="callout info">
+        <span class="callout-icon">💡</span>
+        <div class="callout-text">The <code>docker desktop</code> sub-commands depend on your Docker Desktop release — run <code>docker desktop --help</code> to confirm.</div>
+      </div>
+
+      <h3>Switch Container Type (Windows Pro / Enterprise)</h3>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code class="language-powershell"># Windows containers
+&amp; "C:\Program Files\Docker\Docker\DockerCli.exe" -SwitchWindowsEngine
+
+# Linux containers
+&amp; "C:\Program Files\Docker\Docker\DockerCli.exe" -SwitchLinuxEngine</code></pre>
+      </div>
+      <p style="color:var(--text-muted);font-size:.85rem;">Or right-click the tray whale icon → <strong>Switch to Windows containers… / Switch to Linux containers…</strong></p>
+    </section>
+
+    <!-- ── DESKTOP UI ── -->
+    <section id="desktop-ui">
+      <span class="section-badge">Desktop Guide</span>
+      <h2>🧭 Docker Desktop — Dashboard, Settings &amp; Fixes</h2>
+
+      <h3>Dashboard Areas</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Area</th><th>What you do there</th></tr></thead>
+          <tbody>
+            <tr><td>📦 Containers</td><td>Start / stop / restart / delete, view logs, open a terminal (Exec), inspect files, view stats, open mapped ports</td></tr>
+            <tr><td>🖼️ Images</td><td>Pull, run, push, delete and inspect images; vulnerability summary via Docker Scout</td></tr>
+            <tr><td>💾 Volumes</td><td>See and clean up persistent data; browse contents</td></tr>
+            <tr><td>🔨 Builds</td><td>Build history and logs</td></tr>
+            <tr><td>🧩 Extensions</td><td>Browse and install add-ons</td></tr>
+            <tr><td>⚙️ Settings</td><td>General, Resources, Docker Engine, Kubernetes, Network, Features in development</td></tr>
+            <tr><td>🐳 Tray whale icon</td><td>Quick status, Settings, Troubleshoot, Restart, Quit</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Whale Icon States</h3>
+      <div class="tips-grid">
+        <div class="tip-card"><strong>🐳 Animated</strong>Docker Desktop is starting or stopping.</div>
+        <div class="tip-card"><strong>🐳 Steady</strong>Engine is running and ready for commands.</div>
+        <div class="tip-card"><strong>⚠️ Error</strong>Engine failed — open Troubleshoot and check logs.</div>
+      </div>
+
+      <h3>Key Settings</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Setting</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>General → Start Docker Desktop when you sign in</td><td>Auto-start (desktop equivalent of <code>systemctl enable docker</code>)</td></tr>
+            <tr><td>General → Use WSL 2 based engine</td><td>Choose WSL 2 vs Hyper-V backend (Windows)</td></tr>
+            <tr><td>Resources → Advanced</td><td>CPU, memory, swap, disk image size (Hyper-V / macOS / Linux)</td></tr>
+            <tr><td>Resources → WSL Integration</td><td>Enable <code>docker</code> inside chosen WSL distros</td></tr>
+            <tr><td>Resources → File sharing</td><td>Folders allowed for bind mounts</td></tr>
+            <tr><td>Resources → Network</td><td>Proxy and DNS</td></tr>
+            <tr><td>Docker Engine</td><td>Edit daemon JSON (<code>daemon.json</code>)</td></tr>
+            <tr><td>Kubernetes</td><td>Enable a local single-node cluster</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:8px;">With the WSL 2 backend, limit resources in <code>%UserProfile%\.wslconfig</code>, then run <code>wsl --shutdown</code> and restart Docker Desktop:</p>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">ini</span><button class="copy-btn">Copy</button></div>
+        <pre><code class="language-bash">[wsl2]
+memory=4GB
+processors=4
+swap=2GB</code></pre>
+      </div>
+
+      <h3>Docker Desktop Troubleshooting</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td>Engine not starting / stopped</td><td>Tray icon → Troubleshoot → Restart; or <code>wsl --shutdown</code> and relaunch</td></tr>
+            <tr><td>"Virtualization must be enabled"</td><td>Enable Intel VT-x / AMD-V in BIOS/UEFI; check Task Manager → CPU → Virtualization: Enabled</td></tr>
+            <tr><td>WSL 2 installation is incomplete</td><td>Run <code>wsl --update</code> and <code>wsl --install</code> as Admin, then reboot</td></tr>
+            <tr><td><code>error during connect … dockerDesktopLinuxEngine</code></td><td>Docker Desktop is not running — start it and wait for <em>Engine running</em></td></tr>
+            <tr><td>Disk full / slow</td><td><code>docker system df</code>, then <code>docker system prune -a</code>; shrink disk image in Settings → Resources</td></tr>
+            <tr><td><code>docker</code> not found in WSL distro</td><td>Settings → Resources → WSL Integration → enable the distro</td></tr>
+            <tr><td>Reset everything</td><td>Troubleshoot → Clean / Purge data (deletes all images, containers, volumes) or Reset to factory defaults</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code class="language-powershell"># Enable required Windows features manually
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart</code></pre>
       </div>
     </section>
 
@@ -794,7 +1028,7 @@ odbcinst -q -d
     <!-- ── WINDOWS ── -->
     <section id="windows">
       <span class="section-badge">Windows Guide</span>
-      <h2>🪟 Windows Server — Docker Setup</h2>
+      <h2>🏢 Windows Server — Docker Setup</h2>
 
       <div class="callout warn">
         <span class="callout-icon">⚠️</span>
@@ -836,7 +1070,11 @@ odbcinst -q -d
       <div class="code-wrap">
         <div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">Copy</button></div>
         <pre><code class="language-powershell">Start-Service docker
-Set-Service -Name docker -StartupType Automatic</code></pre>
+Set-Service -Name docker -StartupType Automatic
+
+# Verify
+docker version
+docker ps</code></pre>
       </div>
 
       <h3>Step 4 — Install Docker Compose</h3>
@@ -850,6 +1088,21 @@ Invoke-WebRequest -UseBasicParsing "https://github.com/docker/compose/releases/l
 
 # Verify installation
 docker compose version</code></pre>
+      </div>
+
+      <h3>Linux Containers on Windows Server</h3>
+      <p style="color:var(--text-muted);font-size:.875rem;margin-bottom:8px;">Windows Server does not support WSL 2 natively. Running Linux containers requires Hyper-V:</p>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">Copy</button></div>
+        <pre><code class="language-powershell"># Enable Hyper-V feature
+Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart
+
+# Switch Docker to Linux container mode
+&amp; "C:\Program Files\Docker\Docker\DockerCli.exe" -SwitchLinuxEngine</code></pre>
+      </div>
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-text"><code>DockerCli.exe</code> ships with Docker Desktop and may not exist on a Docker Engine install. Linux containers on Windows Server via Hyper-V have <strong>limited support</strong> and are <strong>not recommended for production</strong> — use a Linux server instead.</div>
       </div>
 
       <h3>Managing Docker on Windows Server</h3>
@@ -908,7 +1161,7 @@ docker ps</code></pre>
         <table>
           <thead><tr><th>Use Case</th><th>Recommendation</th></tr></thead>
           <tbody>
-            <tr><td>Development on PC</td><td>Docker Desktop (Windows 10/11)</td></tr>
+            <tr><td>Development on PC</td><td>Docker Desktop (Windows 10/11) — <a href="#desktop" style="color:var(--accent2)">see guide</a></td></tr>
             <tr><td>Windows Server workloads</td><td>Docker Engine via PowerShell</td></tr>
             <tr><td>Linux containers in production</td><td>Use a Linux server (Ubuntu / RHEL)</td></tr>
             <tr><td>Mixed environments</td><td>Linux VM or WSL2 on Windows PC</td></tr>
@@ -991,6 +1244,7 @@ docker ps</code></pre>
           <button class="tab-btn" data-tab="svc-mac">macOS</button>
           <button class="tab-btn" data-tab="svc-winps">Windows PS</button>
           <button class="tab-btn" data-tab="svc-wincmd">Windows CMD</button>
+          <button class="tab-btn" data-tab="svc-desktop">Docker Desktop CLI</button>
         </div>
         <div class="tab-pane active" id="svc-linux-systemd">
           <div class="code-wrap">
@@ -1040,6 +1294,15 @@ sc query docker                                 REM Check Docker service status
 sc config docker start= auto                    REM Set Docker to auto-start on boot
 docker version
 docker ps</code></pre>
+          </div>
+        </div>
+        <div class="tab-pane" id="svc-desktop">
+          <div class="code-wrap">
+            <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">Copy</button></div>
+            <pre><code class="language-bash">docker desktop start      # Start Docker Desktop
+docker desktop stop       # Stop Docker Desktop
+docker desktop restart    # Restart Docker Desktop
+docker desktop status     # Check if running</code></pre>
           </div>
         </div>
       </div>
@@ -1108,13 +1371,38 @@ docker stats                          # Live resource usage
 docker top &lt;container&gt;                # Running processes inside container</code></pre>
       </div>
 
+      <h3>Volumes, Networks &amp; Files</h3>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">Copy</button></div>
+        <pre><code class="language-bash">docker volume ls                      # List volumes
+docker volume create &lt;name&gt;           # Create a volume
+docker volume inspect &lt;name&gt;          # Volume details
+docker volume rm &lt;name&gt;               # Remove a volume
+docker network ls                     # List networks
+docker network create &lt;name&gt;          # Create a network
+docker network inspect &lt;name&gt;         # Network details
+docker cp &lt;container&gt;:/path ./local   # Copy file out of a container
+docker cp ./local &lt;container&gt;:/path   # Copy file into a container</code></pre>
+      </div>
+
+      <h3>Registry &amp; Info</h3>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">Copy</button></div>
+        <pre><code class="language-bash">docker login                          # Log in to Docker Hub / registry
+docker logout                         # Log out
+docker search &lt;term&gt;                  # Search Docker Hub
+docker system df                      # Disk usage by images/containers/volumes
+docker context ls                     # List Docker contexts</code></pre>
+      </div>
+
       <h3>Cleanup</h3>
       <div class="code-wrap">
         <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">Copy</button></div>
         <pre><code class="language-bash">docker system prune                   # Remove all unused resources
 docker system prune -a                # Also remove unused images
 docker volume prune                   # Remove unused volumes
-docker image prune                    # Remove dangling images</code></pre>
+docker image prune                    # Remove dangling images
+docker container prune                # Remove stopped containers</code></pre>
       </div>
     </section>
 
@@ -1131,7 +1419,11 @@ docker compose up -d                  # Start in detached mode
 docker compose up --build             # Rebuild images before starting
 docker compose down                   # Stop and remove containers
 docker compose down -v                # Also remove volumes
-docker compose restart                # Restart all services</code></pre>
+docker compose restart                # Restart all services
+docker compose stop                   # Stop without removing
+docker compose start                  # Start stopped services
+docker compose down --rmi all         # Also remove images
+docker compose version                # Show Compose version</code></pre>
       </div>
 
       <h3>Monitoring</h3>
@@ -1378,6 +1670,17 @@ sudo systemctl restart docker
 sudo systemctl enable docker</code></pre>
       </div>
 
+      <h3>Cannot Connect to Docker (Docker Desktop)</h3>
+      <div class="code-wrap">
+        <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">Copy</button></div>
+        <pre><code class="language-bash"># Error: "error during connect" / "Cannot connect to the Docker daemon"
+# → Docker Desktop is not running. Start it and wait for "Engine running":
+docker desktop start
+docker desktop status
+docker info</code></pre>
+      </div>
+      <p style="color:var(--text-muted);font-size:.85rem;">More fixes: see <a href="#desktop-ui" style="color:var(--accent2)">Docker Desktop Dashboard &amp; Settings</a>.</p>
+
       <h3>Permission Denied Running Docker</h3>
       <div class="code-wrap">
         <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">Copy</button></div>
@@ -1443,6 +1746,10 @@ docker inspect &lt;container_id&gt;</code></pre>
         <div class="tip-card">
           <strong>Linux server boot</strong>
           Run <code>sudo systemctl enable docker</code> on Linux so Docker starts automatically after every reboot.
+        </div>
+        <div class="tip-card">
+          <strong>Docker Desktop must be running</strong>
+          On Windows/macOS the daemon lives inside Docker Desktop — start the app (or <code>docker desktop start</code>) before using <code>docker</code>.
         </div>
         <div class="tip-card">
           <strong>Windows CMD note</strong>

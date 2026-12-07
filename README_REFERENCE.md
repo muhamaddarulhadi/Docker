@@ -37,7 +37,7 @@ docker info                                     # Shows info if running, error i
 docker ps                                       # Quick check — works if daemon is up
 ```
 
-### 🪟 Windows — Command Prompt (CMD)
+### 🏢 Windows — Command Prompt (CMD)
 
 ```cmd
 net start docker                                REM Start Docker service
@@ -49,7 +49,7 @@ docker version
 docker ps
 ```
 
-### 🪟 Windows — PowerShell
+### 🏢 Windows — PowerShell
 
 ```powershell
 Start-Service docker                            # Start Docker service
@@ -58,6 +58,23 @@ Restart-Service docker                          # Restart Docker service
 Get-Service docker                              # Check Docker service status
 Start-Process "C:\Program Files\Docker\Docker\Docker Desktop.exe"   # Start Docker Desktop
 ```
+
+### 🖥️ Docker Desktop CLI (Windows / macOS / Linux)
+
+```bash
+docker desktop start      # Start Docker Desktop
+docker desktop stop       # Stop Docker Desktop
+docker desktop restart    # Restart Docker Desktop
+docker desktop status     # Check if Docker Desktop is running
+```
+
+```powershell
+# Windows: switch container type (Docker Desktop, Pro/Enterprise)
+& "C:\Program Files\Docker\Docker\DockerCli.exe" -SwitchWindowsEngine
+& "C:\Program Files\Docker\Docker\DockerCli.exe" -SwitchLinuxEngine
+```
+
+See [`README_DESKTOP.md`](./README_DESKTOP.md) for the full Docker Desktop guide.
 
 ### ✅ Verify Docker is Running (All Platforms)
 
@@ -120,11 +137,36 @@ docker stats                          # Live resource usage
 docker top <container>                # Running processes inside container
 ```
 
+### Volumes, Networks & Files
+
+```bash
+docker volume ls                      # List volumes
+docker volume create <name>           # Create a volume
+docker volume inspect <name>          # Volume details
+docker volume rm <name>               # Remove a volume
+docker network ls                     # List networks
+docker network create <name>          # Create a network
+docker network inspect <name>         # Network details
+docker cp <container>:/path ./local   # Copy file out of a container
+docker cp ./local <container>:/path   # Copy file into a container
+```
+
+### Registry & Info
+
+```bash
+docker login                          # Log in to Docker Hub / registry
+docker logout                         # Log out
+docker search <term>                  # Search Docker Hub
+docker system df                      # Disk usage by images/containers/volumes
+docker context ls                     # List Docker contexts (Desktop vs remote engine)
+```
+
 ### Cleanup
 
 ```bash
 docker system prune                   # Remove all unused resources
 docker system prune -a                # Also remove unused images
+docker container prune                # Remove stopped containers
 docker volume prune                   # Remove unused volumes
 docker image prune                    # Remove dangling images
 ```
@@ -144,6 +186,10 @@ docker compose up --build             # Rebuild images before starting
 docker compose down                   # Stop and remove containers
 docker compose down -v                # Also remove volumes
 docker compose restart                # Restart all services
+docker compose stop                   # Stop without removing
+docker compose start                  # Start stopped services
+docker compose down --rmi all         # Also remove images
+docker compose version                # Show Compose version
 ```
 
 ### Monitoring
@@ -303,8 +349,9 @@ volumes:
 | Disk space cleanup | Run `docker system prune -a` periodically to reclaim disk space from unused images and containers |
 | Linux server boot | Run `sudo systemctl enable docker` on Linux so Docker starts automatically after every reboot |
 | Windows CMD note | Use `net start docker` and `net stop docker` in CMD; `sc query docker` to check status; comments use `REM` instead of `#` |
+| Docker Desktop must be running | On Windows/macOS the daemon lives inside Docker Desktop — start the app (or `docker desktop start`) before using `docker` |
 | Windows Server note | Docker Desktop is **NOT** supported on Windows Server — use Docker Engine directly via PowerShell or CMD |
 
 ---
 
-*See [`README.md`](./README.md) for an overview | [`README_LINUX.md`](./README_LINUX.md) for Linux setup | [`README_WINDOWS.md`](./README_WINDOWS.md) for Windows Server setup*
+*See [`README.md`](./README.md) for an overview | [`README_LINUX.md`](./README_LINUX.md) for Linux setup | [`README_WINDOWS.md`](./README_WINDOWS.md) for Windows Server setup | [`README_DESKTOP.md`](./README_DESKTOP.md) for Docker Desktop*
